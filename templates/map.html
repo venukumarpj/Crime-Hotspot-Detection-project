@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col-12">
+        <h4 class="mb-1 fw-bold"><i class="bi bi-map-fill text-primary me-2"></i>Live Spatial Intelligence Map</h4>
+        <p class="text-white-50">Real-time geographical crime cluster and hotspot visualization for Chennai.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="glass-card p-0 overflow-hidden" style="height: 70vh; position: relative;">
+            <div class="position-absolute top-0 end-0 m-3 z-3">
+                <div class="bg-dark bg-opacity-75 p-3 rounded border border-secondary shadow">
+                    <h6 class="text-white text-uppercase small mb-2"><i class="bi bi-layers text-info me-2"></i>Map Layers</h6>
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input bg-primary border-primary" type="checkbox" role="switch" id="layerHotspots" checked>
+                        <label class="form-check-label text-light small" for="layerHotspots">Intensity Heatmap</label>
+                    </div>
+                    <div class="form-check form-switch pb-1">
+                        <input class="form-check-input bg-primary border-primary" type="checkbox" role="switch" id="layerClusters" checked>
+                        <label class="form-check-label text-light small" for="layerClusters">Incident Clusters</label>
+                    </div>
+                </div>
+            </div>
+            
+            <iframe id="gisMapFrame" src="{{ url_for('map_iframe') }}" width="100%" height="100%" style="border:none;" title="Crime GIS Map"></iframe>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Add simple frontend interop hook if we need to reload the Folium layer based on toggle (simplified mock)
+    document.getElementById('layerHotspots').addEventListener('change', function(e) {
+        if(!e.target.checked) alert('Heatmap layer toggled off. (Requires map reload in production)');
+    });
+</script>
+{% endblock %}

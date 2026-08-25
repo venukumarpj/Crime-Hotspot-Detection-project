@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col-12">
+        <h4 class="mb-1 fw-bold brand-font"><i class="bi bi-telephone-inbound-fill text-primary me-2"></i>Live Dispatch Log</h4>
+        <p class="text-muted">Real-time simulation of active 911 calls and emergency dispatches</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="glass-card">
+            <div class="card-header-custom mb-3 border-bottom pb-2">
+                <span class="brand-font"><i class="bi bi-broadcast text-danger me-2"></i>Active Frequencies</span>
+                <span class="badge bg-danger rounded-pill blink">LIVE</span>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th class="text-muted border-0">Time</th>
+                            <th class="text-muted border-0">Incident ID</th>
+                            <th class="text-muted border-0">Location</th>
+                            <th class="text-muted border-0">Type</th>
+                            <th class="text-muted border-0">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">Just Now</td>
+                            <td><span class="brand-font">DSP-9281</span></td>
+                            <td>Anna Nagar, Sector 4</td>
+                            <td><span class="text-danger fw-bold">10-31 (Burglary in Progress)</span></td>
+                            <td><span class="badge bg-warning text-dark">Units En Route</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">2 mins ago</td>
+                            <td><span class="brand-font">DSP-9280</span></td>
+                            <td>T.Nagar, Main Market</td>
+                            <td><span class="text-info fw-bold">10-14 (Suspicious Person)</span></td>
+                            <td><span class="badge bg-primary">Investigating</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">15 mins ago</td>
+                            <td><span class="brand-font">DSP-9279</span></td>
+                            <td>Velachery, Phoenix Mall</td>
+                            <td><span class="text-secondary fw-bold">10-50 (Vehicle Accident)</span></td>
+                            <td><span class="badge bg-success">Cleared</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">34 mins ago</td>
+                            <td><span class="brand-font">DSP-9278</span></td>
+                            <td>Adyar, Bridge Area</td>
+                            <td><span class="text-danger fw-bold">10-10 (Fight in Progress)</span></td>
+                            <td><span class="badge bg-success">Cleared - Arrest Made</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">41 mins ago</td>
+                            <td><span class="brand-font">DSP-9277</span></td>
+                            <td>Royapuram, Harbour Road</td>
+                            <td><span class="text-warning fw-bold">10-33 (Robbery Alarm)</span></td>
+                            <td><span class="badge bg-warning text-dark">Dispatch Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">52 mins ago</td>
+                            <td><span class="brand-font">DSP-9276</span></td>
+                            <td>Tambaram, Bus Stand</td>
+                            <td><span class="text-info fw-bold">10-17 (Stolen Vehicle)</span></td>
+                            <td><span class="badge bg-primary">Tracking</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">1 hr ago</td>
+                            <td><span class="brand-font">DSP-9275</span></td>
+                            <td>Perambur, Market Lane</td>
+                            <td><span class="text-danger fw-bold">10-27 (Domestic Disturbance)</span></td>
+                            <td><span class="badge bg-success">Resolved</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">1 hr ago</td>
+                            <td><span class="brand-font">DSP-9274</span></td>
+                            <td>Mylapore, Beach Front</td>
+                            <td><span class="text-secondary fw-bold">10-50 (Traffic Collision)</span></td>
+                            <td><span class="badge bg-info">Medical Support</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .blink { animation: blinker 1.5s linear infinite; }
+    @keyframes blinker { 50% { opacity: 0.3; } }
+</style>
+{% endblock %}

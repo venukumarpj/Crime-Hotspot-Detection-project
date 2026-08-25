@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col-12">
+        <h4 class="mb-1 fw-bold brand-font"><i class="bi bi-signpost-split-fill text-primary me-2"></i>Patrol Optimization & Public Safety Operations</h4>
+        <p class="text-muted">Law enforcement and government service coordination for smarter field deployment.</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="glass-card h-100">
+            <p class="text-muted small mb-2">Active Patrol Units</p>
+            <h3 class="fw-bold mb-0">56</h3>
+            <p class="text-success mb-0 mt-2"><i class="bi bi-arrow-up-circle"></i> 6 units reassigned this shift</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card h-100">
+            <p class="text-muted small mb-2">Coverage Index</p>
+            <h3 class="fw-bold mb-0">78%</h3>
+            <p class="text-info mb-0 mt-2"><i class="bi bi-shield-check"></i> Improved from prior cycle</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card h-100">
+            <p class="text-muted small mb-2">Priority Zones</p>
+            <h3 class="fw-bold mb-0">5</h3>
+            <p class="text-warning mb-0 mt-2"><i class="bi bi-exclamation-triangle"></i> High-risk districts flagged</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-map-fill text-danger me-2"></i>Patrol Zone Allocation</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th class="border-0 text-muted">Zone</th>
+                            <th class="border-0 text-muted">Priority</th>
+                            <th class="border-0 text-muted">Units</th>
+                            <th class="border-0 text-muted">Coverage</th>
+                            <th class="border-0 text-muted">Focus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for zone in patrol_zones %}
+                        <tr>
+                            <td class="fw-bold">{{ zone.zone }}</td>
+                            <td>
+                                {% if zone.priority == 'Critical' %}
+                                    <span class="badge bg-danger">Critical</span>
+                                {% elif zone.priority == 'High' %}
+                                    <span class="badge bg-warning text-dark">High</span>
+                                {% else %}
+                                    <span class="badge bg-info">Medium</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ zone.units }}</td>
+                            <td>{{ zone.coverage }}%</td>
+                            <td>{{ zone.focus }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-lightbulb-fill text-warning me-2"></i>Recommended Actions</span>
+            </div>
+            <ul class="mb-0 ps-3">
+                {% for item in patrol_recommendations %}
+                <li class="mb-3">{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-12">
+        <div class="glass-card">
+            <div class="card-header-custom">
+                <span><i class="bi bi-building-fill-check text-primary me-2"></i>Government Services Integration</span>
+            </div>
+            <p class="mb-3">This module supports coordinated response between police departments, municipal services, emergency health teams, and public safety command centers.</p>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="border rounded p-3 bg-light">
+                        <h6 class="fw-bold">Traffic & Transit Safety</h6>
+                        <p class="small text-muted mb-0">Deploy mobile units near transit corridors and public event zones.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="border rounded p-3 bg-light">
+                        <h6 class="fw-bold">Municipal Support</h6>
+                        <p class="small text-muted mb-0">Coordinate with civic workers for lighting, sanitation, and crowd management.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="border rounded p-3 bg-light">
+                        <h6 class="fw-bold">Emergency Medical Response</h6>
+                        <p class="small text-muted mb-0">Align ambulance and medical support with high-risk patrol corridors.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

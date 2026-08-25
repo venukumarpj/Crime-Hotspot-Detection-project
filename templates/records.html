@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col-12">
+        <h4 class="mb-1 fw-bold brand-font"><i class="bi bi-folder2-open text-primary me-2"></i>Criminal Records Database</h4>
+        <p class="text-muted">Search and retrieve suspect dossiers and criminal history</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="glass-card">
+            <form class="d-flex gap-2">
+                <input type="text" class="form-control bg-light border" placeholder="Search by Name, Alias, or ID Number..." style="max-width: 400px;">
+                <button type="button" class="btn btn-primary"><i class="bi bi-search"></i> Search</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% set suspects = [
+        {"name": "Mani \"Blade\" Kumar", "status": "WANTED", "status_class": "bg-danger", "affiliation": "North Chennai Syndicate", "offenses": "Extortion, Aggravated Assault, Robbery", "location": "Royapuram"},
+        {"name": "Ravi \"Ghost\" Sharma", "status": "PAROLE", "status_class": "bg-warning text-dark", "affiliation": "Independent", "offenses": "Grand Theft Auto, Cyber Fraud", "location": "T.Nagar"},
+        {"name": "Suresh \"Killer\" Balan", "status": "WANTED", "status_class": "bg-danger", "affiliation": "West Tambaram Network", "offenses": "Murder, Arms Trafficking", "location": "Tambaram"},
+        {"name": "Arun \"Rocket\" Rajan", "status": "ACTIVE", "status_class": "bg-info", "affiliation": "Anna Nagar Crew", "offenses": "Vehicle Theft, Burglary", "location": "Anna Nagar"},
+        {"name": "Prabhu \"Mango\" Selvan", "status": "MONITORED", "status_class": "bg-secondary", "affiliation": "Mylapore Underworld", "offenses": "Drug Distribution, Intimidation", "location": "Mylapore"},
+        {"name": "Karthik \"Slick\" Venkatesh", "status": "WANTED", "status_class": "bg-danger", "affiliation": "Kilpauk Gang", "offenses": "Credit Card Fraud, Forgery", "location": "Kilpauk"},
+        {"name": "Dinesh \"Pistol\" Iyer", "status": "PAROLE", "status_class": "bg-warning text-dark", "affiliation": "Velachery Circle", "offenses": "Assault, Stolen Property", "location": "Velachery"},
+        {"name": "Nagaraj \"Naga\" Menon", "status": "ACTIVE", "status_class": "bg-info", "affiliation": "Adyar Intelligence Cell", "offenses": "Human Trafficking, Kidnapping", "location": "Adyar"},
+        {"name": "Vijay \"Motu\" Chandran", "status": "MONITORED", "status_class": "bg-secondary", "affiliation": "Pallavaram Route", "offenses": "Snatch Theft, Pickpocketing", "location": "Pallavaram"},
+        {"name": "Jagan \"Jack\" Murthy", "status": "WANTED", "status_class": "bg-danger", "affiliation": "Perambur Syndicate", "offenses": "Extortion, Armed Robbery", "location": "Perambur"},
+        {"name": "Senthil \"Cobra\" Narayan", "status": "ACTIVE", "status_class": "bg-info", "affiliation": "Egmore Network", "offenses": "Illegal Betting, Money Laundering", "location": "Egmore"},
+        {"name": "Raghav \"Raghu\" Dev", "status": "MONITORED", "status_class": "bg-secondary", "affiliation": "Koyambedu Transit Ring", "offenses": "Drug Smuggling, Counterfeiting", "location": "Koyambedu"}
+    ] %}
+
+    {% for suspect in suspects %}
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-card h-100 p-0 overflow-hidden">
+            <div class="p-3 bg-light border-bottom d-flex align-items-center">
+                <i class="bi bi-person-bounding-box text-muted fs-1 me-3"></i>
+                <div>
+                    <h5 class="mb-0 fw-bold brand-font">{{ suspect.name }}</h5>
+                    <span class="badge {{ suspect.status_class }}">{{ suspect.status }}</span>
+                </div>
+            </div>
+            <div class="p-3">
+                <p class="small text-muted text-uppercase mb-1">Known Affiliation</p>
+                <p class="fw-bold mb-3">{{ suspect.affiliation }}</p>
+                
+                <p class="small text-muted text-uppercase mb-1">Primary Offenses</p>
+                <p class="mb-3">{{ suspect.offenses }}</p>
+                
+                <p class="small text-muted text-uppercase mb-1">Last Known Location</p>
+                <p class="mb-0">{{ suspect.location }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

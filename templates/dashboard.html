@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="stat-banner d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="mb-1 fw-bold">System Status: Optimized</h4>
+                <p class="mb-0 text-white-50">Monitoring layered crime intelligence across Chennai with richer operational insights.</p>
+            </div>
+            <div class="text-end">
+                <i class="bi bi-activity text-white" style="font-size: 3rem; opacity: 0.5;"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="glass-card h-100">
+            <p class="text-muted small mb-2">Total Incidents</p>
+            <h3 class="fw-bold mb-0">{{ summary_stats.total_incidents }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="glass-card h-100">
+            <p class="text-muted small mb-2">High Severity</p>
+            <h3 class="fw-bold mb-0">{{ summary_stats.high_severity_incidents }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="glass-card h-100">
+            <p class="text-muted small mb-2">Peak Hour</p>
+            <h3 class="fw-bold mb-0">{{ summary_stats.peak_hour }}:00</h3>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="glass-card h-100">
+            <p class="text-muted small mb-2">Top Zone</p>
+            <h3 class="fw-bold mb-0">{{ summary_stats.top_zone }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-pie-chart-fill me-2 text-warning"></i>Crime Categories</span>
+            </div>
+            <canvas id="typeChart" style="max-height: 250px;"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-bar-chart-fill text-info me-2"></i>Severity Distribution</span>
+            </div>
+            <canvas id="severityChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-graph-up text-success me-2"></i>24H Occurrence Trend</span>
+            </div>
+            <canvas id="hourChart"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-calendar3-week text-danger me-2"></i>Weekly Activity Pattern</span>
+            </div>
+            <canvas id="dayChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-cloud-sun-fill text-primary me-2"></i>Weather Influence</span>
+            </div>
+            <canvas id="weatherChart"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-graph-down-arrow text-secondary me-2"></i>Monthly Trend</span>
+            </div>
+            <canvas id="monthlyChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-geo-alt-fill text-danger me-2"></i>Top Districts</span>
+            </div>
+            <canvas id="districtChart"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-moon-stars-fill text-warning me-2"></i>Day vs Night Activity</span>
+            </div>
+            <canvas id="activityChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-12">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-bar-chart-fill text-info me-2"></i>Zone-wise Activity</span>
+            </div>
+            <canvas id="zoneChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-12">
+        <div class="glass-card h-100">
+            <div class="card-header-custom">
+                <span><i class="bi bi-geo-alt-fill text-danger me-2"></i>Active Hot Spots (Top 10)</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" style="background: transparent;">
+                    <thead>
+                        <tr>
+                            <th class="border-0 text-muted">#</th>
+                            <th class="border-0 text-muted">District Area</th>
+                            <th class="border-0 text-muted"><i class="bi bi-exclamation-triangle-fill text-warning"></i> Incidents</th>
+                            <th class="border-0 text-muted">Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody class="border-top-0">
+                        {% for row in hotspots_table %}
+                        <tr style="border-color: rgba(0,0,0,0.05);">
+                            <td>{{ loop.index }}</td>
+                            <td class="fw-bold text-dark">{{ row.district }}</td>
+                            <td>{{ row.count }}</td>
+                            <td>
+                                {% if row.count > 60 %}
+                                    <span class="badge bg-danger rounded-pill">Critical</span>
+                                {% elif row.count > 40 %}
+                                    <span class="badge bg-warning rounded-pill">High</span>
+                                {% else %}
+                                    <span class="badge bg-info rounded-pill">Medium</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    Chart.defaults.color = '#212529';
+    Chart.defaults.font.family = "'Inter', sans-serif";
+
+    const crimeColors = [
+        'rgba(217, 4, 41, 0.85)',
+        'rgba(255, 183, 3, 0.85)',
+        'rgba(141, 8, 1, 0.85)',
+        'rgba(239, 35, 60, 0.85)',
+        'rgba(0, 48, 73, 0.85)'
+    ];
+
+    new Chart(document.getElementById('typeChart'), {
+        type: 'doughnut',
+        data: {
+            labels: {{ crime_types | tojson }},
+            datasets: [{
+                data: {{ crime_type_counts | tojson }},
+                backgroundColor: crimeColors,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            plugins: {
+                legend: { position: 'right', labels: { boxWidth: 12, usePointStyle: true } }
+            },
+            cutout: '70%'
+        }
+    });
+
+    new Chart(document.getElementById('severityChart'), {
+        type: 'bar',
+        data: {
+            labels: {{ severity_labels | tojson }},
+            datasets: [{
+                label: 'Incidents',
+                data: {{ severity_counts | tojson }},
+                backgroundColor: 'rgba(0, 48, 73, 0.75)',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            scales: { y: { beginAtZero: true }, x: { grid: { display: false } } },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    new Chart(document.getElementById('hourChart'), {
+        type: 'line',
+        data: {
+            labels: Array.from({length: 24}, (_, i) => i + ':00'),
+            datasets: [{
+                label: 'Crime Frequency',
+                data: {{ hourly_counts | tojson }},
+                borderColor: '#d90429',
+                backgroundColor: 'rgba(217, 4, 41, 0.1)',
+                borderWidth: 2,
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#d90429',
+                pointRadius: 4
+            }]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true },
+                x: { grid: { display: false } }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    new Chart(document.getElementById('dayChart'), {
+        type: 'line',
+        data: {
+            labels: {{ day_labels | tojson }},
+            datasets: [{
+                label: 'Occurrences',
+                data: {{ day_counts | tojson }},
+                borderColor: '#ffb703',
+                backgroundColor: 'rgba(255, 183, 3, 0.2)',
+                borderWidth: 2,
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            scales: { y: { beginAtZero: true } },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    new Chart(document.getElementById('weatherChart'), {
+        type: 'doughnut',
+        data: {
+            labels: {{ weather_labels | tojson }},
+            datasets: [{
+                data: {{ weather_counts | tojson }},
+                backgroundColor: ['rgba(45, 134, 255, 0.8)', 'rgba(255, 183, 3, 0.8)', 'rgba(17, 165, 121, 0.8)'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            plugins: { legend: { position: 'bottom' } },
+            cutout: '65%'
+        }
+    });
+
+    new Chart(document.getElementById('monthlyChart'), {
+        type: 'line',
+        data: {
+            labels: {{ monthly_labels | tojson }},
+            datasets: [{
+                label: 'Monthly Incidents',
+                data: {{ monthly_counts | tojson }},
+                borderColor: '#003049',
+                backgroundColor: 'rgba(0, 48, 73, 0.15)',
+                borderWidth: 2,
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: { scales: { y: { beginAtZero: true } } }
+    });
+
+    new Chart(document.getElementById('districtChart'), {
+        type: 'bar',
+        data: {
+            labels: {{ district_labels | tojson }},
+            datasets: [{
+                label: 'Incidents',
+                data: {{ district_counts | tojson }},
+                backgroundColor: 'rgba(217, 4, 41, 0.75)',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            scales: { x: { beginAtZero: true }, y: { grid: { display: false } } },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    new Chart(document.getElementById('activityChart'), {
+        type: 'polarArea',
+        data: {
+            labels: {{ activity_labels | tojson }},
+            datasets: [{
+                data: {{ activity_counts | tojson }},
+                backgroundColor: ['rgba(17, 165, 121, 0.7)', 'rgba(255, 183, 3, 0.7)'],
+                borderWidth: 0
+            }]
+        },
+        options: { plugins: { legend: { position: 'bottom' } } }
+    });
+
+    new Chart(document.getElementById('zoneChart'), {
+        type: 'bar',
+        data: {
+            labels: {{ top_zones | tojson }},
+            datasets: [{
+                label: 'Occurrences',
+                data: {{ zone_counts | tojson }},
+                backgroundColor: 'rgba(255, 183, 3, 0.7)',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            scales: { y: { beginAtZero: true }, x: { grid: { display: false } } },
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>
+{% endblock %}

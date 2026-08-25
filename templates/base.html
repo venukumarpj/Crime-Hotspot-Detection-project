@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrimeSense CDT Hub</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary: #c1121f;
+            --primary-dark: #780000;
+            --accent: #003049;
+            --bg-body: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(0, 0, 0, 0.1);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(rgba(248, 249, 250, 0.85), rgba(248, 249, 250, 0.85)), url("{{ url_for('static', filename='images/light_crime_bg.png') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6, .brand-font {
+            font-family: 'Courier Prime', monospace;
+        }
+        .wrapper {
+            display: flex;
+            width: 100%;
+        }
+        #sidebar {
+            width: 260px;
+            background: var(--bg-card);
+            min-height: 100vh;
+            border-right: 1px solid var(--glass-border);
+            position: fixed;
+            transition: all 0.3s;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+        #sidebar .sidebar-header {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.02);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        #sidebar h3 {
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #sidebar ul.components {
+            padding: 20px 0;
+        }
+        #sidebar ul li a {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        #sidebar ul li a:hover {
+            color: var(--primary);
+            background: rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+        #content {
+            width: calc(100% - 260px);
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+        .navbar-top {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .main-content {
+            padding: 30px;
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        .card-header-custom {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stat-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+            margin-bottom: 24px;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-body); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="bi bi-shield-lock-fill text-primary"></i> CrimeSense</h3>
+            </div>
+
+            <ul class="list-unstyled components">
+                <li>
+                    <a href="{{ url_for('dashboard') }}"><i class="bi bi-grid-1x2-fill"></i> Analytics Hub</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('predictor') }}"><i class="bi bi-cpu-fill"></i> AI Inference</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('incidents') }}"><i class="bi bi-telephone-inbound-fill"></i> Dispatch Log</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('records') }}"><i class="bi bi-folder2-open"></i> Criminal Records</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('patrols') }}"><i class="bi bi-signpost-split-fill"></i> Patrol Optimization</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('gis_map') }}"><i class="bi bi-map-fill"></i> Live Heatmap</a>
+                </li>
+            </ul>
+
+            <ul class="list-unstyled components" style="position: absolute; bottom: 0; width: 100%;">
+                <li>
+                    <a href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right"></i> Secure Logout</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content">
+            <div class="navbar-top">
+                <div class="d-flex align-items-center">
+                    <h5 class="m-0 fw-bold">Command Center</h5>
+                    <span class="badge bg-primary ms-3 px-3 py-2 rounded-pill"><i class="bi bi-geo-alt-fill"></i> Chennai CDT Active</span>
+                </div>
+                <div>
+                    <span class="text-muted"><i class="bi bi-person-circle fs-4 me-2"></i>Officer Admin</span>
+                </div>
+            </div>
+
+            <div class="main-content">
+                {% with messages = get_flashed_messages() %}
+                  {% if messages %}
+                    {% for message in messages %}
+                      <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                      </div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
